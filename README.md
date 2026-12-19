@@ -4,6 +4,10 @@ This Python desktop app displays IP and MAC addresses in a read-only results are
 It starts in **Offline demo** mode. The examples use fixed sample data and send no
 network traffic.
 
+**New here?** Follow the [step-by-step usage guide](USAGE.md) to launch the
+app, check the sample results, review live-mode permissions and resolve common
+setup problems.
+
 ## Try the demo
 
 Use a desktop Python installation with Tkinter. The demo needs no third-party
