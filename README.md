@@ -4,9 +4,9 @@ This Python desktop app displays IP and MAC addresses in a read-only results are
 It starts in **Offline demo** mode. The examples use fixed sample data and send no
 network traffic.
 
-**New here?** Follow the [step-by-step usage guide](USAGE.md) to launch the
-app, check the sample results, review live-mode permissions and resolve common
-setup problems.
+**Setting up live mode?** Start with the [Windows setup](USAGE.md#windows-powershell)
+or [macOS and Linux setup](USAGE.md#macos-and-linux). The [walkthrough](USAGE.md)
+also covers the demo, interpreting results and common errors.
 
 ## Try the demo
 
@@ -29,12 +29,37 @@ Select an example and choose **Run example**.
 Changing the selection immediately clears the old results. You can resize the
 window and select text in the results area.
 
+## Install Scapy for live mode
+
+On **Windows**, install the [Npcap runtime](https://npcap.com/#download)
+separately. Follow the [driver instructions](USAGE.md#windows-powershell)
+and check that `sc.exe query npcap` reports `RUNNING`. Installing Scapy with
+pip does not install this Windows driver.
+
+From the folder containing `requirements.txt`, run these commands in PowerShell
+with Python 3.11 or newer. Replace `py -3` with `python` if needed. Skip the
+first line if you already created this project's virtual environment.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "import scapy; print(scapy.__version__)"
+```
+
+Expect `No broken requirements found.` and `2.7.0`. These check the Python
+package only. See [setup troubleshooting](USAGE.md#troubleshooting) if either
+check fails or the driver is missing.
+
+On **macOS or Linux**, use the [Unix commands](USAGE.md#macos-and-linux).
+
 ## Live mode and permissions
 
-**The default launch behavior has changed.** The live form is available only
-with the explicit `--live` option. It requires Scapy and a system with permission
-to send local network packets. Scapy loads only after confirmation. If it is
-unavailable, the offline demo still works.
+On Windows, open the live form with the same interpreter that passed the checks.
+
+```powershell
+.\.venv\Scripts\python.exe network_recon.py --live
+```
 
 Use live mode only with explicit permission to inspect the selected network.
 The form accepts an IPv4 network address and a prefix from 24 through 32.
@@ -46,10 +71,15 @@ An empty response does not establish that a network has no devices.
 ## Run the offline tests
 
 Use Python 3.11 or newer with Tk and a desktop display. The tests exercise
-hidden Tk windows and replace the live network function with a mock.
+hidden Tk windows and replace the live network function with a mock. From
+PowerShell with the project environment, run the following command.
 
-```sh
-python -m unittest -v test_network_recon
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v test_network_recon
 ```
+
+For the demo without a virtual environment, use
+`python -m unittest -v test_network_recon`. The [test instructions](USAGE.md#check-the-installation)
+also include the macOS and Linux command.
 
 See [the review and follow-up plan](REVIEW.md) for test coverage and open work.
