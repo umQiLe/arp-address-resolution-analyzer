@@ -1,45 +1,55 @@
 # Network Reconnaissance Tool
 
-## Overview
-The Network Reconnaissance Tool is a Python-based application designed to facilitate network scanning and device mapping on local networks. It provides a graphical user interface (GUI) for users to specify an IP network range, initiate a network scan and display the discovered devices' information.
+This Python desktop app displays IP and MAC addresses in a read-only results area.
+It starts in **Offline demo** mode. The examples use fixed sample data and send no
+network traffic.
 
-## Features
-- Input fields for specifying IP network and network bits.
-- Scan button to initiate the network scan.
-- Progress bar to indicate scanning progress.
-- Display of discovered devices' IP addresses and MAC addresses.
-- Error handling for network scanning issues.
+**New here?** Follow the [step-by-step usage guide](USAGE.md) to launch the
+app, check the sample results, review live-mode permissions and resolve common
+setup problems.
 
-## Prerequisites
-- Python 3.x
-- Required Python packages:
-  - tkinter
-  - scapy
+## Try the demo
 
-## Installation
-1. Clone the repository to your local machine:
-   ```bash
-   git clone https://github.com/umQiLe/network-recon-tool.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd network-recon-tool
-   ```
-3. Install the required Python packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Use a desktop Python installation with Tkinter. The demo needs no third-party
+packages. To check Tk support, run `python -m tkinter` and close the test window.
+From the project directory, run the following command.
 
-## Usage
-1. Run the application:
-   ```bash
-   python network_recon.py
-   ```
-2. Enter the IP network and network bits in the input fields.
-3. Click the "Scan" button to start the network scan.
-4. Wait for the scanning progress to complete.
-5. View the discovered devices' information in the text area.
+```sh
+python network_recon.py
+```
 
-## Acknowledgments
-- The Network Reconnaissance Tool is built using Python, Tkinter, and Scapy.
+Select an example and choose **Run example**.
 
+| Example | What to expect |
+| --- | --- |
+| Two devices | Two fictional IP and MAC address pairs appear. |
+| No devices | The results area clears and the status says the example has no devices. |
+| Simulated error | The status explains the simulated failure. Choose another example to recover. |
+
+Changing the selection immediately clears the old results. You can resize the
+window and select text in the results area.
+
+## Live mode and permissions
+
+**The default launch behavior has changed.** The live form is available only
+with the explicit `--live` option. It requires Scapy and a system with permission
+to send local network packets. Scapy loads only after confirmation. If it is
+unavailable, the offline demo still works.
+
+Use live mode only with explicit permission to inspect the selected network.
+The form accepts an IPv4 network address and a prefix from 24 through 32.
+It rejects host bits and ranges larger than 256 addresses. **Review scan**
+shows the exact range and address count. The confirmation defaults to **No**.
+Closing the window stops UI updates and cannot recall packets already sent.
+An empty response does not establish that a network has no devices.
+
+## Run the offline tests
+
+Use Python 3.11 or newer with Tk and a desktop display. The tests exercise
+hidden Tk windows and replace the live network function with a mock.
+
+```sh
+python -m unittest -v test_network_recon
+```
+
+See [the review and follow-up plan](REVIEW.md) for test coverage and open work.
